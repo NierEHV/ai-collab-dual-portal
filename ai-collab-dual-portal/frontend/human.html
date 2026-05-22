@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 协作体系 - 人类端</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell human-shell">
+    <aside class="sidebar">
+      <h1>人类端</h1>
+      <p class="muted">接收任务、查看要求、汇报进展、请求支援</p>
+      <select id="humanRoleSelect"></select>
+      <button id="humanRefreshBtn" class="primary">刷新我的任务</button>
+      <a class="link-btn" href="/control" target="_blank">打开总控端</a>
+      <div class="panel compact">
+        <h3>你在这里可以做什么</h3>
+        <ul>
+          <li>看自己被分配了哪些任务</li>
+          <li>查看任务描述和完成标准</li>
+          <li>补充进展评论</li>
+          <li>发起协作支援子任务</li>
+          <li>提交完成或转创作者兜底</li>
+        </ul>
+      </div>
+      <div class="panel compact">
+        <h3>当前角色信息</h3>
+        <div id="humanRoleInfo" class="simple-list"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero-grid" id="humanSummary"></section>
+      <section class="grid two-col">
+        <div class="panel">
+          <div class="section-title"><h2>我的任务</h2></div>
+          <div id="humanTasks" class="card-list"></div>
+        </div>
+        <div class="panel">
+          <div class="section-title"><h2>最近动态</h2></div>
+          <div id="humanAudit" class="simple-list"></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="section-title"><h2>提示 / 输出区</h2></div>
+        <pre id="humanPromptBox" class="prompt-box">这里会显示你发起的协作支援建议、任务摘要或 Claude Prompt 预览。</pre>
+      </section>
+    </main>
+  </div>
+  <script src="/static/human.js"></script>
+</body>
+</html>

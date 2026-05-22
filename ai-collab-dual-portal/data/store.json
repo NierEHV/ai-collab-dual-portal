@@ -1,0 +1,301 @@
+{
+  "roles": [
+    {
+      "id": "role_031d1a3f34",
+      "name": "创作者",
+      "role_type": "human",
+      "skills": [
+        "需求判断",
+        "业务把关",
+        "兜底执行"
+      ],
+      "description": "所有难题的最终兜底者",
+      "availability": 100,
+      "max_concurrency": 2,
+      "tool_access": [
+        "沟通",
+        "决策"
+      ],
+      "notes": "",
+      "learned_strengths": [],
+      "contribution_count": 0,
+      "is_fallback_owner": true,
+      "created_at": "2026-04-05T06:12:54Z",
+      "updated_at": "2026-04-05T06:12:54Z"
+    },
+    {
+      "id": "role_3ce7c2bfd7",
+      "name": "HR 助手",
+      "role_type": "human",
+      "skills": [
+        "人际沟通",
+        "资料补充",
+        "需求澄清"
+      ],
+      "description": "负责人工联络与补料",
+      "availability": 100,
+      "max_concurrency": 2,
+      "tool_access": [
+        "沟通"
+      ],
+      "notes": "",
+      "learned_strengths": [],
+      "contribution_count": 0,
+      "is_fallback_owner": false,
+      "created_at": "2026-04-05T06:12:54Z",
+      "updated_at": "2026-04-05T06:12:54Z"
+    },
+    {
+      "id": "role_0da907bce1",
+      "name": "PPT Agent",
+      "role_type": "ai",
+      "skills": [
+        "PPT制作",
+        "结构化表达",
+        "演示文案"
+      ],
+      "description": "负责做 PPT 与演示材料",
+      "availability": 100,
+      "max_concurrency": 2,
+      "tool_access": [
+        "slides",
+        "docs"
+      ],
+      "notes": "",
+      "learned_strengths": [],
+      "contribution_count": 0,
+      "is_fallback_owner": false,
+      "created_at": "2026-04-05T06:12:54Z",
+      "updated_at": "2026-04-05T06:12:54Z"
+    },
+    {
+      "id": "role_ccc1ca0688",
+      "name": "Research Agent",
+      "role_type": "ai",
+      "skills": [
+        "资料搜集",
+        "信息整理",
+        "竞品分析"
+      ],
+      "description": "负责找资料和归纳",
+      "availability": 100,
+      "max_concurrency": 2,
+      "tool_access": [
+        "web",
+        "docs"
+      ],
+      "notes": "",
+      "learned_strengths": [],
+      "contribution_count": 0,
+      "is_fallback_owner": false,
+      "created_at": "2026-04-05T06:12:54Z",
+      "updated_at": "2026-04-05T06:12:54Z"
+    },
+    {
+      "id": "role_eef2479ca5",
+      "name": "Image Agent",
+      "role_type": "ai",
+      "skills": [
+        "生成图片",
+        "视觉设计",
+        "流程图设计"
+      ],
+      "description": "负责图片与流程图",
+      "availability": 100,
+      "max_concurrency": 2,
+      "tool_access": [
+        "image"
+      ],
+      "notes": "",
+      "learned_strengths": [],
+      "contribution_count": 0,
+      "is_fallback_owner": false,
+      "created_at": "2026-04-05T06:12:54Z",
+      "updated_at": "2026-04-05T06:12:54Z"
+    },
+    {
+      "id": "role_0887bfe2b0",
+      "name": "Claude 总控",
+      "role_type": "ai",
+      "skills": [
+        "任务拆解",
+        "自动编排",
+        "风险识别"
+      ],
+      "description": "负责自动分派和链式协作",
+      "availability": 100,
+      "max_concurrency": 2,
+      "tool_access": [
+        "planning",
+        "routing"
+      ],
+      "notes": "",
+      "learned_strengths": [],
+      "contribution_count": 0,
+      "is_fallback_owner": false,
+      "created_at": "2026-04-05T06:12:54Z",
+      "updated_at": "2026-04-05T06:12:54Z"
+    },
+    {
+      "id": "role_0ecc20b4d5",
+      "name": "邱玮",
+      "role_type": "human",
+      "skills": [
+        "all"
+      ],
+      "description": "adadad",
+      "availability": 0,
+      "max_concurrency": 1,
+      "tool_access": [],
+      "notes": "",
+      "learned_strengths": [],
+      "contribution_count": 0,
+      "is_fallback_owner": false,
+      "created_at": "2026-04-05T06:15:20Z",
+      "updated_at": "2026-04-05T06:15:20Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task_5cc39cd977",
+      "title": "制作 AI 协作体系介绍 PPT",
+      "description": "产出一份对外展示的方案 PPT，展示多角色协作、链式调用和落地路径。",
+      "completion_criteria": "至少 6 页，包含协作流程、案例、工具模块和落地建议。",
+      "required_skills": [
+        "PPT制作",
+        "资料搜集",
+        "流程图设计"
+      ],
+      "preferred_role_type": "ai",
+      "priority": "high",
+      "effort": 5,
+      "requester": "系统",
+      "assigned_role_id": null,
+      "assigned_role_name": null,
+      "created_by_role_id": null,
+      "parent_task_id": null,
+      "dependencies": [
+        "task_282a076419",
+        "task_83c1adc1b8"
+      ],
+      "blockers": [
+        "依赖未完成：搜集 3 个 AI 协作案例",
+        "依赖未完成：输出系统流程图"
+      ],
+      "subtasks": [
+        "task_282a076419",
+        "task_83c1adc1b8"
+      ],
+      "tags": [
+        "demo",
+        "ppt"
+      ],
+      "status": "blocked",
+      "comments": [],
+      "contribution_log": [],
+      "result_summary": "",
+      "suggested_next_actions": [],
+      "created_at": "2026-04-05T06:12:54Z",
+      "updated_at": "2026-04-05T06:19:06Z"
+    },
+    {
+      "id": "task_282a076419",
+      "title": "搜集 3 个 AI 协作案例",
+      "description": "为主 PPT 提供案例素材。",
+      "completion_criteria": "提供 3 个可复述案例，每个案例不超过 120 字。",
+      "required_skills": [
+        "资料搜集",
+        "信息整理"
+      ],
+      "preferred_role_type": "ai",
+      "priority": "medium",
+      "effort": 2,
+      "requester": "系统",
+      "assigned_role_id": "role_ccc1ca0688",
+      "assigned_role_name": "Research Agent",
+      "created_by_role_id": null,
+      "parent_task_id": "task_5cc39cd977",
+      "dependencies": [],
+      "blockers": [],
+      "subtasks": [],
+      "tags": [
+        "demo",
+        "research"
+      ],
+      "status": "todo",
+      "comments": [
+        {
+          "at": "2026-04-05T06:19:01Z",
+          "author": "system",
+          "message": "已委派给 Research Agent。理由：技能命中 2 项；角色类型匹配；剩余并发 2"
+        }
+      ],
+      "contribution_log": [],
+      "result_summary": "",
+      "suggested_next_actions": [],
+      "created_at": "2026-04-05T06:12:54Z",
+      "updated_at": "2026-04-05T06:19:06Z"
+    },
+    {
+      "id": "task_83c1adc1b8",
+      "title": "输出系统流程图",
+      "description": "为主 PPT 准备一张清晰的协作流程图。",
+      "completion_criteria": "提供一张可直接放进 PPT 的流程图说明或图像草稿。",
+      "required_skills": [
+        "流程图设计",
+        "生成图片"
+      ],
+      "preferred_role_type": "ai",
+      "priority": "medium",
+      "effort": 2,
+      "requester": "系统",
+      "assigned_role_id": "role_eef2479ca5",
+      "assigned_role_name": "Image Agent",
+      "created_by_role_id": null,
+      "parent_task_id": "task_5cc39cd977",
+      "dependencies": [],
+      "blockers": [],
+      "subtasks": [],
+      "tags": [
+        "demo",
+        "image"
+      ],
+      "status": "todo",
+      "comments": [
+        {
+          "at": "2026-04-05T06:19:06Z",
+          "author": "system",
+          "message": "已委派给 Image Agent。理由：技能命中 2 项；角色类型匹配；剩余并发 2"
+        }
+      ],
+      "contribution_log": [],
+      "result_summary": "",
+      "suggested_next_actions": [],
+      "created_at": "2026-04-05T06:12:54Z",
+      "updated_at": "2026-04-05T06:19:06Z"
+    }
+  ],
+  "archived_tasks": [],
+  "audit_log": [
+    {
+      "at": "2026-04-05T06:19:06Z",
+      "event": "task_dispatched",
+      "details": "任务“输出系统流程图” -> Image Agent"
+    },
+    {
+      "at": "2026-04-05T06:19:01Z",
+      "event": "task_dispatched",
+      "details": "任务“搜集 3 个 AI 协作案例” -> Research Agent"
+    },
+    {
+      "at": "2026-04-05T06:15:20Z",
+      "event": "role_created",
+      "details": "新增角色：邱玮"
+    },
+    {
+      "at": "2026-04-05T06:12:54Z",
+      "event": "seeded",
+      "details": "已载入双端演示数据。"
+    }
+  ]
+}

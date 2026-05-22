@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 协作体系 - Claude 总控端</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <h1>Claude 总控端</h1>
+      <p class="muted">自动分派、链式协作、角色画像、归档学习</p>
+      <button id="seedBtn" class="primary">载入演示数据</button>
+      <button id="orchestrateBtn">运行自动编排</button>
+      <button id="refreshBtn">刷新数据</button>
+      <button id="recomputeBtn">更新成员能力</button>
+      <button id="exportBtn">导出数据</button>
+      <button id="resetBtn">重置数据</button>
+      <a class="link-btn" href="/human" target="_blank">打开人类端</a>
+      <div class="panel compact">
+        <h3>你的核心要求已经对应为</h3>
+        <ul>
+          <li>角色名单：Human + AI + 技能标签</li>
+          <li>进行中任务：任务卡 + 完成标准</li>
+          <li>链式调用：子任务 / 协作支援</li>
+          <li>任务兜底：创作者接管</li>
+          <li>归档学习：从已完成任务更新角色能力</li>
+        </ul>
+      </div>
+      <textarea id="importBox" rows="10" placeholder="在这里粘贴导出的 JSON 后可自行调用接口导入"></textarea>
+    </aside>
+
+    <main class="main">
+      <section id="summaryCards" class="hero-grid"></section>
+
+      <section class="grid two-col">
+        <div class="panel">
+          <div class="section-title"><h2>新增角色</h2></div>
+          <form id="roleForm" class="stack">
+            <input name="name" placeholder="角色名称" required />
+            <select name="role_type">
+              <option value="ai">AI</option>
+              <option value="human">Human</option>
+            </select>
+            <input name="skills" placeholder="技能标签，用逗号分隔" />
+            <input name="description" placeholder="角色描述" />
+            <div class="inline-grid">
+              <input name="availability" type="number" min="0" max="100" value="100" placeholder="可用度" />
+              <input name="max_concurrency" type="number" min="1" max="20" value="2" placeholder="最大并发" />
+            </div>
+            <input name="tool_access" placeholder="可用工具，用逗号分隔" />
+            <label class="checkline"><input type="checkbox" name="is_fallback_owner" /> 设为创作者兜底角色</label>
+            <textarea name="notes" rows="3" placeholder="备注"></textarea>
+            <button class="primary" type="submit">创建角色</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="section-title"><h2>新增任务</h2></div>
+          <form id="taskForm" class="stack">
+            <input name="title" placeholder="任务标题" required />
+            <textarea name="description" rows="3" placeholder="任务描述" required></textarea>
+            <textarea name="completion_criteria" rows="3" placeholder="完成标准" required></textarea>
+            <input name="required_skills" placeholder="所需技能，用逗号分隔" />
+            <div class="inline-grid">
+              <select name="preferred_role_type">
+                <option value="">不限制</option>
+                <option value="ai">优先 AI</option>
+                <option value="human">优先 Human</option>
+              </select>
+              <select name="priority">
+                <option value="low">低</option>
+                <option value="medium" selected>中</option>
+                <option value="high">高</option>
+              </select>
+            </div>
+            <div class="inline-grid">
+              <input name="effort" type="number" min="1" max="10" value="3" placeholder="工作量" />
+              <input name="requester" value="系统" placeholder="发起人" />
+            </div>
+            <input name="dependencies" placeholder="依赖任务 ID，用逗号分隔" />
+            <textarea name="blockers" rows="2" placeholder="当前阻塞，可留空"></textarea>
+            <input name="tags" placeholder="标签，用逗号分隔" />
+            <button class="primary" type="submit">创建任务</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="grid split-3">
+        <div class="panel">
+          <div class="section-title"><h2>角色画像</h2></div>
+          <div id="rolesList" class="card-list"></div>
+        </div>
+
+        <div class="panel wide">
+          <div class="section-title"><h2>进行中任务文档</h2></div>
+          <div id="kanbanBoard" class="kanban-board"></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-title"><h2>已完成任务文档</h2></div>
+          <div id="archiveList" class="card-list"></div>
+        </div>
+      </section>
+
+      <section class="grid two-col">
+        <div class="panel">
+          <div class="section-title"><h2>审计日志</h2></div>
+          <div id="auditList" class="simple-list"></div>
+        </div>
+        <div class="panel">
+          <div class="section-title"><h2>Claude Prompt / 导出区</h2></div>
+          <pre id="promptBox" class="prompt-box">点击任务卡上的“Claude Prompt”后，这里会显示可复制给 Claude Code 的提示词。</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/control.js"></script>
+</body>
+</html>
